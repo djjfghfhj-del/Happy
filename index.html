@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #FFF3B0;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.page.active {
+  display: block;
+}
+
+.page1-img {
+  width: 180px;
+  margin: 20px 0;
+}
+
+button {
+  padding: 10px 26px;
+  font-size: 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #6c8cff;
+  color: white;
+}
+
+/* หน้า 2 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 720px;
+  margin: 30px auto;
+}
+
+.photo-item {
+  background: white;
+  padding: 10px;
+  border-radius: 18px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+}
+
+.photo-item img {
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* หน้า 3 */
+.video-box {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+video {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.song-text {
+  max-width: 520px;
+  margin: 16px auto 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* หน้า 4 */
+.final-title {
+  font-size: 32px;
+  margin-top: 40px;
+}
+
+.message-box {
+  max-width: 540px;
+  margin: 40px auto;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: left;
+  min-height: 200px;
+}
+
+/* หัวใจ */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  opacity: 0.8;
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  from { transform: translateY(0); opacity: 0; }
+  to { transform: translateY(-120vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- หน้า 1 -->
+<div class="page active" id="page1">
+  <h1>𝑯𝒂𝒑𝒑𝒚 𝑩𝒊𝒓𝒕𝒉𝒅𝒂𝒚 💛</h1>
+  <img src="images/page1.png" class="page1-img">
+  <br>
+  <button onclick="goToPage(2)">Next</button>
+</div>
+
+<!-- หน้า 2 -->
+<div class="page" id="page2">
+  <h2>Our Memories</h2>
+  <div class="photo-grid">
+    <div class="photo-item"><img src="images/m1.png"></div>
+    <div class="photo-item"><img src="images/m2.png"></div>
+    <div class="photo-item"><img src="images/m3.png"></div>
+    <div class="photo-item"><img src="images/m4.png"></div>
+    <div class="photo-item"><img src="images/m5.png"></div>
+    <div class="photo-item"><img src="images/m6.png"></div>
+  </div>
+  <button onclick="goToPage(3)">Next</button>
+</div>
+
+<!-- หน้า 3 -->
+<div class="page" id="page3">
+  <h2>🎵</h2>
+  <div class="video-box">
+    <video controls>
+      <source src="videos/song.mp4" type="video/mp4">
+    </video>
+    <div class="song-text">
+      This is the song I love—the one you recommended to me.<br>
+      Every time I listen to it, I think of you.<br>
+      What started as just a song slowly became a feeling, a quiet reminder of you that I carry with me.
+    </div>
+  </div>
+  <button onclick="goToPage(4)">Next</button>
+</div>
+
+<!-- หน้า 4 -->
+<div class="page" id="page4">
+  <h1 class="final-title">𝗛𝗮𝗽𝗽𝘆 𝗯𝗶𝗿𝘁𝗵𝗱𝗮𝘆 🤍🎂</h1>
+  <div class="message-box" id="typingBox"></div>
+</div>
+
+<script>
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+
+  if (n === 4 && !typingStarted) {
+    typingStarted = true;
+    setTimeout(startTyping, 300);
+  }
+}
+
+const messages = [
+  "𝘚𝘪𝘯𝘤𝘦 𝘵𝘩𝘦 𝘥𝘢𝘺 𝘸𝘦 𝘴𝘵𝘢𝘳𝘵𝘦𝘥 𝘵𝘢𝘭𝘬𝘪𝘯𝘨, 𝘺𝘰𝘶’𝘷𝘦 𝘴𝘭𝘰𝘸𝘭𝘺 𝘣𝘦𝘤𝘰𝘮𝘦 𝘴𝘰𝘮𝘦𝘰𝘯𝘦 𝘷𝘦𝘳𝘺 𝘴𝘱𝘦𝘤𝘪𝘢𝘭 𝘵𝘰 𝘮𝘦 🫶",
+  "𝘠𝘰𝘶𝘳 𝘸𝘰𝘳𝘥𝘴, 𝘺𝘰𝘶𝘳 𝘬𝘪𝘯𝘥𝘯𝘦𝘴𝘴, 𝘢𝘯𝘥 𝘦𝘷𝘦𝘯 𝘵𝘩𝘦 𝘴𝘮𝘢𝘭𝘭 𝘮𝘰𝘮𝘦𝘯𝘵𝘴 𝘸𝘦 𝘴𝘩𝘢𝘳𝘦 𝘩𝘢𝘷𝘦 𝘣𝘳𝘰𝘶𝘨𝘩𝘵 𝘴𝘰 𝘮𝘶𝘤𝘩 𝘸𝘢𝘳𝘮𝘵𝘩 𝘪𝘯𝘵𝘰 𝘮𝘺 𝘥𝘢𝘺𝘴 🌷",
+  "𝘠𝘰𝘶 𝘮𝘢𝘬𝘦 𝘰𝘳𝘥𝘪𝘯𝘢𝘳𝘺 𝘮𝘰𝘮𝘦𝘯𝘵𝘴 𝘧𝘦𝘦𝘭 𝘮𝘦𝘢𝘯𝘪𝘯𝘨𝘧𝘶𝘭, 𝘢𝘯𝘥 𝘵𝘩𝘪𝘯𝘬𝘪𝘯𝘨 𝘢𝘣𝘰𝘶𝘵 𝘺𝘰𝘶 𝘢𝘭𝘸𝘢𝘺𝘴 𝘮𝘢𝘬𝘦𝘴 𝘮𝘦 𝘴𝘮𝘪𝘭𝘦 😊✨",
+  "𝘐 𝘩𝘰𝘱𝘦 𝘵𝘩𝘪𝘴 𝘺𝘦𝘢𝘳 𝘣𝘳𝘪𝘯𝘨𝘴 𝘺𝘰𝘶 𝘩𝘢𝘱𝘱𝘪𝘯𝘦𝘴𝘴, 𝘱𝘦𝘢𝘤𝘦, 𝘢𝘯𝘥 𝘦𝘷𝘦𝘳𝘺𝘵𝘩𝘪𝘯𝘨 𝘺𝘰𝘶 𝘥𝘦𝘴𝘦𝘳𝘷𝘦 💫𝘛𝘩𝘢𝘯𝘬 𝘺𝘰𝘶 𝘧𝘰𝘳 𝘣𝘦𝘪𝘯𝘨 𝘺𝘰𝘶 🤍🌙"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+let typingStarted = false;
+let box; // ✅ สำคัญมาก
+
+function startTyping() {
+  box = document.getElementById("typingBox");
+  box.innerHTML = "";
+  lineIndex = 0;
+  charIndex = 0;
+  typeChar();
+}
+
+function typeChar() {
+  if (lineIndex >= messages.length) return;
+
+  if (charIndex === 0) {
+    const p = document.createElement("p");
+    p.style.marginBottom = "18px";
+    box.appendChild(p);
+  }
+
+  box.lastChild.textContent += messages[lineIndex][charIndex];
+  charIndex++;
+
+  if (charIndex < messages[lineIndex].length) {
+    setTimeout(typeChar, 45);
+  } else {
+    lineIndex++;
+    charIndex = 0;
+    setTimeout(typeChar, 700);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = Math.random() > 0.5 ? '🤍' : '✨';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
